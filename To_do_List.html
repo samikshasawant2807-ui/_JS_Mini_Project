@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+
+    <style>
+        
+        body 
+        {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5fa, #2980b9);
+            background-size: 400% 400%;
+            animation: bgAnimation 12s ease infinite;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes bgAnimation 
+        {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+       
+        .container 
+        {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            width: 40%;
+            min-width: 300px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp 
+        {
+            from 
+            {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to 
+            {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        h1 
+        {
+            text-align: center;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        hr 
+        {
+            border: none;
+            height: 2px;
+            background: #fff;
+            width: 60%;
+            margin: auto;
+            margin-bottom: 20px;
+        }
+
+        .input 
+        {
+            width: 65%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button 
+        {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #ff9800;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover 
+        {
+            background: #e68900;
+            transform: scale(1.05);
+        }
+
+        ul 
+        {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li 
+        {
+            background: rgba(255,255,255,0.85);
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn 
+        {
+            from 
+            {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to 
+            {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        li span 
+        {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        li button 
+        {
+            background: crimson;
+        }
+
+        li button:hover 
+        {
+            background: darkred;
+        }
+    </style>
+    
+</head>
+
+<body>
+
+<div class="container">
+    <h1>To Do List</h1>
+    <hr>
+
+    <input type="text" id="txt_input" class="input" placeholder="Enter your task">
+    <button type="button" onclick="addTask()">Add</button>
+
+    <ul id="ul"></ul>
+</div>
+
+<script>
+    let task = [];
+
+    function addTask() {
+        let inTask = document.getElementById("txt_input").value;
+
+        if (inTask === "") {
+            alert("Enter a task");
+            return;
+        }
+
+        task.push(inTask);
+        displayTasks();
+        document.getElementById("txt_input").value = "";
+    }
+
+    function displayTasks() {
+        let ul = document.getElementById("ul");
+        ul.innerHTML = "";
+
+        for (let i = 0; i < task.length; i++) {
+            let li = document.createElement("li");
+
+            let span = document.createElement("span");
+            span.innerText = task[i];
+
+            let delBtn = document.createElement("button");
+            delBtn.innerText = "Delete";
+
+            delBtn.onclick = function () {
+                task.splice(i, 1);
+                displayTasks();
+            };
+
+            li.appendChild(span);
+            li.appendChild(delBtn);
+            ul.appendChild(li);
+        }
+    }
+</script>
+
+</body>
+</html>

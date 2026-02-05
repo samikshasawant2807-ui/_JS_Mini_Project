@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Gallery</title>
+
+  <style>
+    body{
+        margin: 0;
+        padding: 0;
+    }
+
+    h1{
+        color:blue;
+        text-align: center;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 60px ;
+    }
+
+    .cls1{
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .cls1 img{
+        width: 25%;
+        height: 300px;
+        border: 2px solid black;
+        border-radius: 7px;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .cls1 img:hover{
+        box-shadow: 0 0 25px 5px rgb(64, 168, 48);
+        transform: scale(1.05);
+    }
+
+    
+    .overlay{
+        margin-top: 100px;
+        margin-bottom: 50px;
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .overlay img{
+        width: 40%;
+        height: 80%;
+        border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Image Gallery</h1>
+<hr>
+<br/>
+<br/>
+<div class="cls1">
+    <img src="images/image1.jpg" onclick="showImage(this)">
+    <img src="images/image2.jpg" onclick="showImage(this)">
+    <img src="images/image3.jpg" onclick="showImage(this)">
+    <img src="images/image4.jpg" onclick="showImage(this)">
+    <img src="images/image1.jpg" onclick="showImage(this)">
+    <img src="images/image2.jpg" onclick="showImage(this)">
+</div>
+
+
+<div class="overlay" id="overlay" onclick="closeImage()">
+    <img id="bigImg" />
+</div>
+
+<script>
+    function showImage(img){
+        document.getElementById("overlay").style.display = "flex";
+        document.getElementById("bigImg").src = img.src;
+    }
+
+    function closeImage(){
+        document.getElementById("overlay").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

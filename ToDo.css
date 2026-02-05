@@ -1,0 +1,21 @@
+body 
+{
+    background-image: url(images/img5.jpg);
+    background-size:cover;
+}
+
+h1
+{
+   font-size: 40px;
+   font-weight: bold;
+   color:indigo;
+   text-align: center;
+}
+
+.container
+{
+    background-color: transparent;
+    text-align: center;
+    
+}
+

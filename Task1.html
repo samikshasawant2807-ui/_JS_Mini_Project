@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Login UI </title> 
+   <style>
+        body
+        {
+            background: linear-gradient(-45deg, #0f4c75, #3282b8, #bbe1fa, #1b262c); /* flows from bottom-left to top-right */
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;  /*name, duration, timing-function ,iteration-count */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow:scroll;
+            position: relative;
+        }
+
+        @keyframes gradientBG 
+        {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container
+        {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 300px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            animation: floatUp 1.2s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container:hover
+        {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .input 
+        {
+            height: 25px;
+            width: 100%;
+            border-radius: 8px;
+            transition: 0.3s;
+            border:transparent;
+        }
+
+        .input:focus
+        {
+            border: 1px solid rgb(32, 113, 163);
+            box-shadow: 0 0 10px rgb(17, 152, 236);
+        }
+
+        .btn
+        {
+            width: 100%;
+            border-radius: 25px;
+            transition: 0.3s;
+            font-weight: bold;
+            padding: 12px;
+            background: rgb(92, 164, 212);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover
+        {
+            background: linear-gradient(45deg, #0f4c75, #3282b8);
+            box-shadow: 0 6px 15px rgba(15, 76, 117, 0.5);
+            color:black;
+            width: 100%;
+            max-width: 400px;
+            transform: scale(1.05);
+        }
+
+        @keyframes floatUp
+        {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center;color: #3282b8;" >Admin Login</h2>
+        <hr>
+        <form method="POST">
+
+            <label class="form-label"><b>E-mail</b></label><br> 
+            <input type="email" name="txt_email" class="input" placeholder="Enter e-mail" required/><br> <br> 
+
+            <label class="form-label"><b>Password</b></label><br>
+            <input type="password" name="pass" class="input" placeholder="Enter password"  required/><br/><br>
+
+            <hr>
+            <button type="button" name="btn_login" class="btn">LOGIN </button>
+        
+           </div>
+    </form>
+</body>
+</html>

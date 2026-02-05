@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+
+    <style>
+        /* ===== Background ===== */
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(-45deg, #0f4c75, #3282b8, #bbe1fa, #1b262c);
+            background-size: 400% 400%;
+            animation: bgMove 12s ease infinite;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== Container ===== */
+        .container {
+            width: 420px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== Heading ===== */
+        h1 {
+            text-align: center;
+            color: #0f4c75;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== Textarea (FIXED SIZE) ===== */
+        textarea {
+            width: 100%;
+            height: 100px;           /* fixed height */
+            padding: 12px;           /* auto padding */
+            box-sizing: border-box;  /* keeps size same */
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            resize: none;            /* user can’t resize */
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+        }
+
+        /* ===== Button ===== */
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            background: #3282b8;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0f4c75;
+            transform: scale(1.05);
+        }
+
+        /* ===== Notes List ===== */
+        #notesList {
+            margin-top: 20px;
+        }
+
+        .note {
+            background: white;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== NOTE TEXT (SAME SIZE AREA) ===== */
+        .note p {
+            margin: 0 0 10px 0;
+            color: #333;
+            min-height: 50px;     /* same text area height */
+            padding: 8px;         /* auto padding */
+            box-sizing: border-box;
+            background: #f4f9ff;
+            border-radius: 6px;
+        }
+
+        .note button {
+            margin-right: 8px;
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .note button:first-of-type {
+            background: #2ecc71;
+        }
+
+        .note button:last-of-type {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Notes App</h1>
+
+    <textarea id="txt_notes" placeholder="Enter your notes..."></textarea>
+    <button type="button" id="add" onclick="addNote()">Add Notes</button>
+
+    <div id="notesList"></div>
+</div>
+
+<script>
+    let currentNote = null;
+
+    function addNote() {
+        let text = document.getElementById("txt_notes").value;
+
+        if (text === "") {
+            alert("Please enter your notes");
+            return;
+        }
+
+        let noteDiv = document.createElement("div");
+        noteDiv.className = "note";
+
+        let p = document.createElement("p");
+        p.innerText = text;
+
+        let edit_btn = document.createElement("button");
+        edit_btn.innerText = "Edit";
+        edit_btn.onclick = function () {
+            document.getElementById("txt_notes").value = p.innerText;
+            document.getElementById("add").innerText = "Update Note";
+            document.getElementById("add").onclick = updateNote;
+            currentNote = p;
+        };
+
+        let delete_btn = document.createElement("button");
+        delete_btn.innerText = "Delete";
+        delete_btn.onclick = function () {
+            noteDiv.remove();
+        };
+
+        noteDiv.appendChild(p);
+        noteDiv.appendChild(edit_btn);
+        noteDiv.appendChild(delete_btn);
+
+        document.getElementById("notesList").appendChild(noteDiv);
+        document.getElementById("txt_notes").value = "";
+    }
+
+    function updateNote() {
+        let text = document.getElementById("txt_notes").value;
+
+        currentNote.innerText = text;
+
+        document.getElementById("txt_notes").value = "";
+        document.getElementById("add").innerText = "Add Notes";
+        document.getElementById("add").onclick = addNote;
+        currentNote = null;
+    }
+</script>
+
+</body>
+</html>
